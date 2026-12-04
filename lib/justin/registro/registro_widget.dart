@@ -390,8 +390,13 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                             fillColor: Color(0xFF1A1A1A),
                             suffixIcon: InkWell(
                               onTap: () async {
-                                safeSetState(() => _model.contrasenaVisibility =
-                                    !_model.contrasenaVisibility);
+                                await ffTogglePasswordVisibility(
+                                  _model.contrasenaFocusNode,
+                                  _model.contrasenaTextController,
+                                  () => safeSetState(() =>
+                                      _model.contrasenaVisibility =
+                                          !_model.contrasenaVisibility),
+                                );
                               },
                               focusNode:
                                   _model.contrasenaPasswordVisibilityFocusNode
@@ -517,9 +522,13 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                             fillColor: Color(0xFF1A1A1A),
                             suffixIcon: InkWell(
                               onTap: () async {
-                                safeSetState(() =>
-                                    _model.cContrasenaVisibility =
-                                        !_model.cContrasenaVisibility);
+                                await ffTogglePasswordVisibility(
+                                  _model.cContrasenaFocusNode,
+                                  _model.cContrasenaTextController,
+                                  () => safeSetState(() =>
+                                      _model.cContrasenaVisibility =
+                                          !_model.cContrasenaVisibility),
+                                );
                               },
                               focusNode:
                                   _model.cContrasenaPasswordVisibilityFocusNode

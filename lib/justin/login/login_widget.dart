@@ -386,8 +386,13 @@ class _LoginWidgetState extends State<LoginWidget> {
                             fillColor: Color(0xFF1A1A1A),
                             suffixIcon: InkWell(
                               onTap: () async {
-                                safeSetState(() => _model.contrasenaVisibility =
-                                    !_model.contrasenaVisibility);
+                                await ffTogglePasswordVisibility(
+                                  _model.contrasenaFocusNode,
+                                  _model.contrasenaTextController,
+                                  () => safeSetState(() =>
+                                      _model.contrasenaVisibility =
+                                          !_model.contrasenaVisibility),
+                                );
                               },
                               focusNode:
                                   _model.contrasenaPasswordVisibilityFocusNode
