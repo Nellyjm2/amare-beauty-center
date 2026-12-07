@@ -1,3 +1,4 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -213,25 +214,31 @@ class _FidelidadWidgetState extends State<FidelidadWidget> {
                                     ),
                               ),
                             ),
-                            Text(
-                              '150',
-                              style: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .override(
-                                    font: GoogleFonts.inter(
+                            AuthUserStreamWidget(
+                              builder: (context) => Text(
+                                valueOrDefault<String>(
+                                  valueOrDefault(currentUserDocument?.puntos, 0)
+                                      .toString(),
+                                  '0',
+                                ),
+                                style: FlutterFlowTheme.of(context)
+                                    .bodyMedium
+                                    .override(
+                                      font: GoogleFonts.inter(
+                                        fontWeight: FontWeight.bold,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                      color: Color(0xFFD9D9D9),
+                                      fontSize: 56.0,
+                                      letterSpacing: 2.0,
                                       fontWeight: FontWeight.bold,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFD9D9D9),
-                                    fontSize: 56.0,
-                                    letterSpacing: 2.0,
-                                    fontWeight: FontWeight.bold,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
-                                  ),
+                              ),
                             ),
                             Container(
                               width: 180.0,
@@ -527,8 +534,99 @@ class _FidelidadWidgetState extends State<FidelidadWidget> {
                                                 EdgeInsetsDirectional.fromSTEB(
                                                     0.0, 0.0, 10.0, 0.0),
                                             child: FFButtonWidget(
-                                              onPressed: () {
-                                                print('btnCanjear pressed ...');
+                                              onPressed: () async {
+                                                if (valueOrDefault(
+                                                        currentUserDocument
+                                                            ?.puntos,
+                                                        0) >=
+                                                    listViewRewardsRecord
+                                                        .pointsCost) {
+                                                  await currentUserReference!
+                                                      .update(
+                                                          createUsersRecordData(
+                                                    puntos: valueOrDefault(
+                                                            currentUserDocument
+                                                                ?.puntos,
+                                                            0) -
+                                                        listViewRewardsRecord
+                                                            .pointsCost,
+                                                  ));
+
+                                                  await UserRewardsRecord
+                                                      .collection
+                                                      .doc()
+                                                      .set(
+                                                          createUserRewardsRecordData(
+                                                        userRef:
+                                                            currentUserReference,
+                                                        rewardRef:
+                                                            listViewRewardsRecord
+                                                                .reference,
+                                                        promoCode:
+                                                            listViewRewardsRecord
+                                                                .code,
+                                                        isUsed: false,
+                                                        redeemedAt:
+                                                            getCurrentTimestamp,
+                                                      ));
+
+                                                  await PointsTransactionsRecord
+                                                      .collection
+                                                      .doc()
+                                                      .set(
+                                                          createPointsTransactionsRecordData(
+                                                        userRef:
+                                                            currentUserReference,
+                                                        tipo: 'canje',
+                                                        puntos:
+                                                            listViewRewardsRecord
+                                                                .pointsCost,
+                                                        descripcion:
+                                                            listViewRewardsRecord
+                                                                .title,
+                                                        fecha:
+                                                            getCurrentTimestamp,
+                                                      ));
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        '¡Canje exitoso! Tu cupón ya está en tus recompensas.',
+                                                        style: TextStyle(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .primaryText,
+                                                        ),
+                                                      ),
+                                                      duration: Duration(
+                                                          milliseconds: 4000),
+                                                      backgroundColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondary,
+                                                    ),
+                                                  );
+                                                } else {
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'No tienes suficientes puntos para este canje.',
+                                                        style: TextStyle(
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .primaryText,
+                                                        ),
+                                                      ),
+                                                      duration: Duration(
+                                                          milliseconds: 4000),
+                                                      backgroundColor:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .secondary,
+                                                    ),
+                                                  );
+                                                }
                                               },
                                               text: 'Canjear',
                                               options: FFButtonOptions(

@@ -11,6 +11,7 @@ import 'schema/appointments_record.dart';
 import 'schema/rewards_record.dart';
 import 'schema/user_rewards_record.dart';
 import 'schema/slots_record.dart';
+import 'schema/points_transactions_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -25,6 +26,7 @@ export 'schema/appointments_record.dart';
 export 'schema/rewards_record.dart';
 export 'schema/user_rewards_record.dart';
 export 'schema/slots_record.dart';
+export 'schema/points_transactions_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -243,6 +245,43 @@ Future<List<SlotsRecord>> querySlotsRecordOnce({
     queryCollectionOnce(
       SlotsRecord.collection,
       SlotsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query PointsTransactionsRecords (as a Stream and as a Future).
+Future<int> queryPointsTransactionsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      PointsTransactionsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<PointsTransactionsRecord>> queryPointsTransactionsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      PointsTransactionsRecord.collection,
+      PointsTransactionsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<PointsTransactionsRecord>> queryPointsTransactionsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      PointsTransactionsRecord.collection,
+      PointsTransactionsRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
