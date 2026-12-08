@@ -89,42 +89,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               appStateNotifier.loggedIn ? NavBarPage() : LoginWidget(),
         ),
         FFRoute(
-          name: DetalleServicioWidget.routeName,
-          path: DetalleServicioWidget.routePath,
-          builder: (context, params) => DetalleServicioWidget(
-            serviceRef: params.getParam(
-              'serviceRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['services'],
-            ),
-          ),
-        ),
-        FFRoute(
-          name: FidelidadWidget.routeName,
-          path: FidelidadWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'fidelidad')
-              : FidelidadWidget(),
-        ),
-        FFRoute(
           name: AdminDashboardWidget.routeName,
           path: AdminDashboardWidget.routePath,
           builder: (context, params) => params.isEmpty
               ? NavBarPage(initialPage: 'AdminDashboard')
               : AdminDashboardWidget(),
-        ),
-        FFRoute(
-          name: AgendarCitaWidget.routeName,
-          path: AgendarCitaWidget.routePath,
-          builder: (context, params) => AgendarCitaWidget(
-            servicioRef: params.getParam(
-              'servicioRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['services'],
-            ),
-          ),
         ),
         FFRoute(
           name: CatalogoWidget.routeName,
@@ -135,13 +104,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: RegistroWidget.routeName,
           path: RegistroWidget.routePath,
           builder: (context, params) => RegistroWidget(),
-        ),
-        FFRoute(
-          name: InicioWidget.routeName,
-          path: InicioWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Inicio')
-              : InicioWidget(),
         ),
         FFRoute(
           name: LoginWidget.routeName,
@@ -185,6 +147,44 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => params.isEmpty
               ? NavBarPage(initialPage: 'gestionCatalogoAdmin')
               : GestionCatalogoAdminWidget(),
+        ),
+        FFRoute(
+          name: DetalleServicioWidget.routeName,
+          path: DetalleServicioWidget.routePath,
+          builder: (context, params) => DetalleServicioWidget(
+            serviceRef: params.getParam(
+              'serviceRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['services'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: FidelidadWidget.routeName,
+          path: FidelidadWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'fidelidad')
+              : FidelidadWidget(),
+        ),
+        FFRoute(
+          name: AgendarCitaWidget.routeName,
+          path: AgendarCitaWidget.routePath,
+          builder: (context, params) => AgendarCitaWidget(
+            servicioRef: params.getParam(
+              'servicioRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['services'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: InicioWidget.routeName,
+          path: InicioWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'Inicio')
+              : InicioWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

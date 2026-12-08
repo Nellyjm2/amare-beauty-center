@@ -4,6 +4,7 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -124,67 +125,14 @@ class _InicioWidgetState extends State<InicioWidget> {
                       Padding(
                         padding: EdgeInsetsDirectional.fromSTEB(
                             12.0, 10.0, 12.0, 10.0),
-                        child: InkWell(
-                          splashColor: Colors.transparent,
-                          focusColor: Colors.transparent,
-                          hoverColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          onTap: () async {
-                            context.pushNamed(FidelidadWidget.routeName);
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Color(0xFF1A1A1A),
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(12.0),
-                                topRight: Radius.circular(12.0),
-                                bottomLeft: Radius.circular(12.0),
-                                bottomRight: Radius.circular(12.0),
-                              ),
-                              border: Border.all(
-                                color: Color(0xFFD4AF37),
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment:
-                                  (FFMainAxisAlignment.center).flutterValue,
-                              children: [
-                                Icon(
-                                  Icons.star,
-                                  color: Color(0xFFD4AF37),
-                                  size: 16.0,
-                                ),
-                                AuthUserStreamWidget(
-                                  builder: (context) => Text(
-                                    valueOrDefault(
-                                            currentUserDocument?.puntos, 0)
-                                        .toString(),
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight: FontWeight.bold,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: Color(0xFFD4AF37),
-                                          fontSize: 16.0,
-                                          letterSpacing: 0.0,
-                                          fontWeight: FontWeight.bold,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
-                                  ),
-                                ),
-                              ]
-                                  .addToStart(SizedBox(width: 8.0))
-                                  .addToEnd(SizedBox(width: 8.0)),
-                            ),
+                        child: AuthUserStreamWidget(
+                          builder: (context) => custom_widgets.IndicadorPuntos(
+                            puntos:
+                                valueOrDefault(currentUserDocument?.puntos, 0),
+                            compacto: true,
+                            onTap: () async {
+                              context.pushNamed(FidelidadWidget.routeName);
+                            },
                           ),
                         ),
                       ),

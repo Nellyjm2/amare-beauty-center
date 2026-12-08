@@ -121,21 +121,9 @@ class ParameterData {
 
 final parametersBuilderMap =
     <String, Future<ParameterData> Function(Map<String, dynamic>)>{
-  'DetalleServicio': (data) async => ParameterData(
-        allParams: {
-          'serviceRef': getParameter<DocumentReference>(data, 'serviceRef'),
-        },
-      ),
-  'fidelidad': ParameterData.none(),
   'AdminDashboard': ParameterData.none(),
-  'Agendar_cita': (data) async => ParameterData(
-        allParams: {
-          'servicioRef': getParameter<DocumentReference>(data, 'servicioRef'),
-        },
-      ),
   'Catalogo': ParameterData.none(),
   'registro': ParameterData.none(),
-  'Inicio': ParameterData.none(),
   'login': ParameterData.none(),
   'EditarCatalogoAdmin': (data) async => ParameterData(
         allParams: {
@@ -148,6 +136,18 @@ final parametersBuilderMap =
   'crearCatalogoAdmin': ParameterData.none(),
   'MisCitas': ParameterData.none(),
   'gestionCatalogoAdmin': ParameterData.none(),
+  'DetalleServicio': (data) async => ParameterData(
+        allParams: {
+          'serviceRef': getParameter<DocumentReference>(data, 'serviceRef'),
+        },
+      ),
+  'fidelidad': ParameterData.none(),
+  'Agendar_cita': (data) async => ParameterData(
+        allParams: {
+          'servicioRef': getParameter<DocumentReference>(data, 'servicioRef'),
+        },
+      ),
+  'Inicio': ParameterData.none(),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

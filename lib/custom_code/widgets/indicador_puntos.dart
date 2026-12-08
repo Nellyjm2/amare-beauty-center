@@ -10,17 +10,7 @@ import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom widget code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-// Widget: IndicadorPuntos
-// // Muestra los puntos de fidelidad del cliente (users.puntos).
-//
-// Parametros:
-//   puntos    -> Integer, requerido   (enlazar a Authenticated User > puntos)
-//   compacto  -> Boolean, nullable    (true = chip del Inicio, false = tarjeta del Perfil)
-//   onTap     -> Action, opcional     (ej. navegar a la pantalla de Premios)
-//
-// Estilo tomado del prototipo (amare_prototype.html):
-//   compacto -> cabecera del Inicio
-//   tarjeta  -> pantalla "Fidelidad"
+import 'package:google_fonts/google_fonts.dart';
 
 const Color _kGold = Color(0xFFD4AF37);
 const Color _kBlack = Color(0xFF0F0F10);
@@ -51,7 +41,6 @@ class IndicadorPuntos extends StatefulWidget {
 class _IndicadorPuntosState extends State<IndicadorPuntos> {
   @override
   Widget build(BuildContext context) {
-    // Si el campo aun no existe o llega negativo, se muestra 0.
     final puntos = widget.puntos < 0 ? 0 : widget.puntos;
 
     final contenido =
@@ -71,7 +60,6 @@ class _IndicadorPuntosState extends State<IndicadorPuntos> {
     );
   }
 
-  // El numero sube animado cuando cambia el valor (ej. al completarse una cita).
   Widget _numero(int puntos, TextStyle style) {
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(begin: 0, end: puntos.toDouble()),
@@ -82,44 +70,34 @@ class _IndicadorPuntosState extends State<IndicadorPuntos> {
     );
   }
 
-  // Variante compacta: chip del Inicio.
   Widget _chip(int puntos) {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        decoration: BoxDecoration(
-          color: _kCharcoal,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0x4DD4AF37)), // gold 30%
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x0DD4AF37), // gold 5%
-              blurRadius: 15,
-              offset: Offset(0, 10),
+    return Container(
+      decoration: BoxDecoration(
+        color: _kCharcoal,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: _kGold),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const SizedBox(width: 8),
+          const Icon(Icons.star, color: _kGold, size: 16),
+          Text(
+            puntos.toString(),
+            style: GoogleFonts.inter(
+              color: _kGold,
+              fontSize: 16,
+              letterSpacing: 0,
+              fontWeight: FontWeight.bold,
             ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.star_rounded, size: 16, color: _kGold),
-            const SizedBox(width: 6),
-            _numero(
-              puntos,
-              const TextStyle(
-                color: _kGold,
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
     );
   }
 
-  // Variante tarjeta: pantalla de Perfil.
   Widget _tarjeta(int puntos) {
     return Container(
       width: double.infinity,
@@ -131,10 +109,10 @@ class _IndicadorPuntosState extends State<IndicadorPuntos> {
           colors: [_kCharcoal, _kBlack],
         ),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0x66D4AF37)), // gold 40%
+        border: Border.all(color: const Color(0x66D4AF37)),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x1AD4AF37), // gold 10%
+            color: Color(0x1AD4AF37),
             blurRadius: 25,
             offset: Offset(0, 20),
           ),
@@ -168,7 +146,7 @@ class _IndicadorPuntosState extends State<IndicadorPuntos> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0x990F0F10), // black 60%
+              color: const Color(0x990F0F10),
               borderRadius: BorderRadius.circular(999),
               border: Border.all(color: _kGrayDark),
             ),
