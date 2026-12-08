@@ -81,6 +81,16 @@ class AppointmentsRecord extends FirestoreRecord {
   List<String> get slotIds => _slotIds ?? const [];
   bool hasSlotIds() => _slotIds != null;
 
+  // "reminder_at" field.
+  DateTime? _reminderAt;
+  DateTime? get reminderAt => _reminderAt;
+  bool hasReminderAt() => _reminderAt != null;
+
+  // "starts_at" field.
+  DateTime? _startsAt;
+  DateTime? get startsAt => _startsAt;
+  bool hasStartsAt() => _startsAt != null;
+
   void _initializeFields() {
     _userRef = snapshotData['user_ref'] as DocumentReference?;
     _serviceRef = snapshotData['service_ref'] as DocumentReference?;
@@ -96,6 +106,8 @@ class AppointmentsRecord extends FirestoreRecord {
     _durationMinutesSnapshot =
         castToType<int>(snapshotData['duration_minutes_snapshot']);
     _slotIds = getDataList(snapshotData['slot_ids']);
+    _reminderAt = snapshotData['reminder_at'] as DateTime?;
+    _startsAt = snapshotData['starts_at'] as DateTime?;
   }
 
   static CollectionReference get collection =>
@@ -144,6 +156,8 @@ Map<String, dynamic> createAppointmentsRecordData({
   String? dateKey,
   int? startMinute,
   int? durationMinutesSnapshot,
+  DateTime? reminderAt,
+  DateTime? startsAt,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -159,6 +173,8 @@ Map<String, dynamic> createAppointmentsRecordData({
       'date_key': dateKey,
       'start_minute': startMinute,
       'duration_minutes_snapshot': durationMinutesSnapshot,
+      'reminder_at': reminderAt,
+      'starts_at': startsAt,
     }.withoutNulls,
   );
 
@@ -184,7 +200,9 @@ class AppointmentsRecordDocumentEquality
         e1?.dateKey == e2?.dateKey &&
         e1?.startMinute == e2?.startMinute &&
         e1?.durationMinutesSnapshot == e2?.durationMinutesSnapshot &&
-        listEquality.equals(e1?.slotIds, e2?.slotIds);
+        listEquality.equals(e1?.slotIds, e2?.slotIds) &&
+        e1?.reminderAt == e2?.reminderAt &&
+        e1?.startsAt == e2?.startsAt;
   }
 
   @override
@@ -201,7 +219,9 @@ class AppointmentsRecordDocumentEquality
         e?.dateKey,
         e?.startMinute,
         e?.durationMinutesSnapshot,
-        const ListEquality().hash(e?.slotIds)
+        const ListEquality().hash(e?.slotIds),
+        e?.reminderAt,
+        e?.startsAt
       ]);
 
   @override

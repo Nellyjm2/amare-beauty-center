@@ -184,6 +184,16 @@ Future<String> reservarCita(
           6,
         );
 
+        // Inicio real: medianoche de Costa Rica + minutos seleccionados.
+        final inicioCita = fechaCita.add(
+          Duration(minutes: startMinute),
+        );
+
+        // Momento del recordatorio: 24 horas antes.
+        final fechaRecordatorio = inicioCita.subtract(
+          const Duration(hours: 24),
+        );
+
         // 10. Registrar la cita.
         transaction.set(citaRef, {
           'user_ref': usuarioRef,
@@ -192,6 +202,8 @@ Future<String> reservarCita(
           'service_name': servicio['name'] ?? '',
           'price_snapshot': servicio['price'] ?? 0,
           'date': Timestamp.fromDate(fechaCita),
+          'starts_at': Timestamp.fromDate(inicioCita),
+          'reminder_at': Timestamp.fromDate(fechaRecordatorio),
           'time_slot': timeStr,
           'status': 'pendiente',
           'created_at': FieldValue.serverTimestamp(),
