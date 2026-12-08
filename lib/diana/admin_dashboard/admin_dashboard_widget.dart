@@ -34,8 +34,7 @@ class _AdminDashboardWidgetState extends State<AdminDashboardWidget> {
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if ((valueOrDefault(currentUserDocument?.rol, '') != 'admin') &&
-          (valueOrDefault(currentUserDocument?.rol, '') != 'Admin')) {
+      if (!functions.esAdmin(valueOrDefault(currentUserDocument?.rol, ''))) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
