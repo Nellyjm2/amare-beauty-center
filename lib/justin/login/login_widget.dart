@@ -448,8 +448,21 @@ class _LoginWidgetState extends State<LoginWidget> {
                             return;
                           }
 
-                          context.goNamedAuth(
-                              InicioWidget.routeName, context.mounted);
+                          await Future.delayed(
+                            Duration(
+                              milliseconds: 800,
+                            ),
+                          );
+                          if ((valueOrDefault(currentUserDocument?.rol, '') ==
+                                  'Admin') ||
+                              (valueOrDefault(currentUserDocument?.rol, '') ==
+                                  'admin')) {
+                            context.goNamedAuth(AdminDashboardWidget.routeName,
+                                context.mounted);
+                          } else {
+                            context.goNamedAuth(
+                                InicioWidget.routeName, context.mounted);
+                          }
                         },
                         text: '\tIniciar sesión',
                         options: FFButtonOptions(
