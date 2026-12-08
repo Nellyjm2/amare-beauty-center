@@ -16,3 +16,4 @@ export '/mariel/detalle_servicio/detalle_servicio_widget.dart'
 export '/jason/fidelidad/fidelidad_widget.dart' show FidelidadWidget;
 export '/javier/agendar_cita/agendar_cita_widget.dart' show AgendarCitaWidget;
 export '/nelly/inicio/inicio_widget.dart' show InicioWidget;
+export '/justin/perfil/perfil_widget.dart' show PerfilWidget;

@@ -148,6 +148,7 @@ final parametersBuilderMap =
         },
       ),
   'Inicio': ParameterData.none(),
+  'Perfil': ParameterData.none(),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

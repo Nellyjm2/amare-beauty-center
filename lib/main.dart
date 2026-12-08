@@ -164,6 +164,7 @@ class _NavBarPageState extends State<NavBarPage> {
       'gestionCatalogoAdmin': GestionCatalogoAdminWidget(),
       'fidelidad': FidelidadWidget(),
       'Inicio': InicioWidget(),
+      'Perfil': PerfilWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
@@ -229,6 +230,14 @@ class _NavBarPageState extends State<NavBarPage> {
               size: 24.0,
             ),
             label: 'Home',
+            tooltip: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.person_outline,
+              size: 24.0,
+            ),
+            label: 'Perfil',
             tooltip: '',
           )
         ],
