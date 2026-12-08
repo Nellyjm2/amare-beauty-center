@@ -719,6 +719,130 @@ class _AdminDashboardWidgetState extends State<AdminDashboardWidget> {
                                           ],
                                         ),
                                       ),
+                                      FFButtonWidget(
+                                        onPressed: () async {
+                                          if (listViewAppointmentsRecord
+                                                  .status !=
+                                              'Completada') {
+                                            await listViewAppointmentsRecord
+                                                .reference
+                                                .update(
+                                                    createAppointmentsRecordData(
+                                              status: 'Completada',
+                                            ));
+
+                                            await listViewAppointmentsRecord
+                                                .userRef!
+                                                .update({
+                                              ...mapToFirestore(
+                                                {
+                                                  'puntos': FieldValue.increment(
+                                                      functions.calcularPuntos(
+                                                          listViewAppointmentsRecord
+                                                              .priceSnapshot)),
+                                                },
+                                              ),
+                                            });
+
+                                            await PointsTransactionsRecord
+                                                .collection
+                                                .doc()
+                                                .set(
+                                                    createPointsTransactionsRecordData(
+                                                  userRef:
+                                                      listViewAppointmentsRecord
+                                                          .userRef,
+                                                  tipo: 'ganado',
+                                                  puntos: functions.calcularPuntos(
+                                                      listViewAppointmentsRecord
+                                                          .priceSnapshot),
+                                                  descripcion:
+                                                      'Puntos por cita completada',
+                                                  fecha: getCurrentTimestamp,
+                                                ));
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(
+                                              SnackBar(
+                                                content: Text(
+                                                  'Cita completada. Puntos sumados al cliente.',
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primaryText,
+                                                  ),
+                                                ),
+                                                duration: Duration(
+                                                    milliseconds: 4000),
+                                                backgroundColor:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondary,
+                                              ),
+                                            );
+                                          } else {
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(
+                                              SnackBar(
+                                                content: Text(
+                                                  'Esta cita ya estaba completada.',
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primaryText,
+                                                  ),
+                                                ),
+                                                duration: Duration(
+                                                    milliseconds: 4000),
+                                                backgroundColor:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondary,
+                                              ),
+                                            );
+                                          }
+                                        },
+                                        text: 'Completar',
+                                        options: FFButtonOptions(
+                                          height: 40.0,
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  16.0, 0.0, 16.0, 0.0),
+                                          iconPadding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  0.0, 0.0, 0.0, 0.0),
+                                          color: FlutterFlowTheme.of(context)
+                                              .primary,
+                                          textStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .titleSmall
+                                              .override(
+                                                font: GoogleFonts.interTight(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleSmall
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleSmall
+                                                          .fontStyle,
+                                                ),
+                                                color: Colors.white,
+                                                fontSize: 11.0,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleSmall
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleSmall
+                                                        .fontStyle,
+                                              ),
+                                          elevation: 0.0,
+                                          borderRadius:
+                                              BorderRadius.circular(8.0),
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),

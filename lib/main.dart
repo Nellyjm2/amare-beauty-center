@@ -150,9 +150,10 @@ class _NavBarPageState extends State<NavBarPage> {
   @override
   Widget build(BuildContext context) {
     final tabs = {
+      'fidelidad': FidelidadWidget(),
+      'AdminDashboard': AdminDashboardWidget(),
       'Inicio': InicioWidget(),
       'MisCitas': MisCitasWidget(),
-      'fidelidad': FidelidadWidget(),
       'gestionCatalogoAdmin': GestionCatalogoAdminWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
@@ -174,6 +175,28 @@ class _NavBarPageState extends State<NavBarPage> {
         type: BottomNavigationBarType.fixed,
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
+            icon: FaIcon(
+              FaIconData(const IconData(/* dollarSign */ 0x24,
+                  fontFamily: 'FontAwesomeSolid',
+                  fontPackage: 'font_awesome_flutter')),
+              size: 24.0,
+            ),
+            label: 'Premios',
+            tooltip: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.terminal,
+              size: 24.0,
+            ),
+            activeIcon: Icon(
+              Icons.terminal,
+              size: 24.0,
+            ),
+            label: 'Admin',
+            tooltip: '',
+          ),
+          BottomNavigationBarItem(
             icon: Icon(
               Icons.home_outlined,
               size: 24.0,
@@ -189,16 +212,6 @@ class _NavBarPageState extends State<NavBarPage> {
               size: 24.0,
             ),
             label: 'Citas',
-            tooltip: '',
-          ),
-          BottomNavigationBarItem(
-            icon: FaIcon(
-              FaIconData(const IconData(/* dollarSign */ 0x24,
-                  fontFamily: 'FontAwesomeSolid',
-                  fontPackage: 'font_awesome_flutter')),
-              size: 24.0,
-            ),
-            label: 'Premios',
             tooltip: '',
           ),
           BottomNavigationBarItem(

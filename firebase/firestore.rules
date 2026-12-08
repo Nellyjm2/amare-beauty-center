@@ -1,21 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
     match /services/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /appointments/{document} {
       allow create: if true;
       allow read: if true;
       allow write: if false;
@@ -36,6 +22,13 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /points_transactions/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if true;
+    }
+
     match /slots/{document} {
       allow create: if true;
       allow read: if true;
@@ -43,11 +36,18 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    match /points_transactions/{document} {
+    match /users/{document} {
       allow create: if true;
       allow read: if true;
-      allow write: if true;
-      allow delete: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /appointments/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
     }
   }
 }
