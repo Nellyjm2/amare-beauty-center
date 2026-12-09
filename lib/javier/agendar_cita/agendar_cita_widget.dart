@@ -223,9 +223,6 @@ class _AgendarCitaWidgetState extends State<AgendarCitaWidget> {
                                               .flutterValue,
                                       children: [
                                         Text(
-                                          key: ValueKey(
-                                              agendarCitaServicesRecord.price
-                                                  .toString()),
                                           agendarCitaServicesRecord.price
                                               .toString(),
                                           style: FlutterFlowTheme.of(context)
@@ -249,10 +246,6 @@ class _AgendarCitaWidgetState extends State<AgendarCitaWidget> {
                                               ),
                                         ),
                                         Text(
-                                          key: ValueKey(
-                                              agendarCitaServicesRecord
-                                                  .durationMinutes
-                                                  .toString()),
                                           '${agendarCitaServicesRecord.durationMinutes.toString()} min',
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
@@ -515,7 +508,7 @@ class _AgendarCitaWidgetState extends State<AgendarCitaWidget> {
                                 SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 3,
                               crossAxisSpacing: 10.0,
-                              mainAxisSpacing: 10.0,
+                              mainAxisSpacing: 5.0,
                               childAspectRatio: 1.0,
                             ),
                             scrollDirection: Axis.vertical,
