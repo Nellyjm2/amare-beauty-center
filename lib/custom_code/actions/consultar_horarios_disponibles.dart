@@ -19,110 +19,153 @@ Future<List<String>> consultarHorariosDisponibles(
   DocumentReference servicioRef,
 ) async {
   final db = FirebaseFirestore.instance;
-  const blockMinutes = 30;
 
-  // Fecha y hora de Costa Rica (UTC-6).
-  final ahoraCR = DateTime.now().toUtc().subtract(const Duration(hours: 6));
+  // CONFIGURACION DEL SALON
+  const int blockMinutes = 30;
+  const int horaApertura = 9 * 60;
+  const int horaCierre = 17 * 60;
 
-  String dosDigitos(int n) => n.toString().padLeft(2, '0');
+  String dosDigitos(int numero) {
+    return numero.toString().padLeft(2, '0');
+  }
 
-  final hoy =
-      '${ahoraCR.year}-${dosDigitos(ahoraCR.month)}-${dosDigitos(ahoraCR.day)}';
+  // 1. VALIDAR LA FECHA
 
-  final minutoActual = ahoraCR.hour * 60 + ahoraCR.minute;
+  final formatoFecha = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
-  // Validar fecha.
-  final fecha = DateTime.tryParse('${dateKey}T12:00:00Z');
-
-  if (fecha == null ||
-      '${fecha.year}-${dosDigitos(fecha.month)}-${dosDigitos(fecha.day)}' !=
-          dateKey) {
+  if (!formatoFecha.hasMatch(dateKey)) {
     return [];
   }
 
+  final fecha = DateTime.tryParse(
+    '${dateKey}T12:00:00Z',
+  );
+
+  if (fecha == null) {
+    return [];
+  }
+
+  final fechaValidada = '${fecha.year}-'
+      '${dosDigitos(fecha.month)}-'
+      '${dosDigitos(fecha.day)}';
+
+  if (fechaValidada != dateKey) {
+    return [];
+  }
+
+  // 2. OBTENER FECHA Y HORA ACTUAL DE COSTA RICA
+
+  final ahoraCR = DateTime.now().toUtc().subtract(const Duration(hours: 6));
+
+  final hoy = '${ahoraCR.year}-'
+      '${dosDigitos(ahoraCR.month)}-'
+      '${dosDigitos(ahoraCR.day)}';
+
+  final minutoActual = ahoraCR.hour * 60 + ahoraCR.minute;
+
+  // No permitir fechas anteriores.
   if (dateKey.compareTo(hoy) < 0) {
     return [];
   }
 
-  // Obtener informacion del servicio.
+  // 3. CONSULTAR EL SERVICIO
+
   final servicioDoc = await servicioRef.get();
 
   if (!servicioDoc.exists) {
     return [];
   }
 
-  final servicio = servicioDoc.data() as Map<String, dynamic>?;
+  final servicio = servicioDoc.data();
 
-  if (servicio == null || servicio['is_active'] != true) {
+  if (servicio is! Map<String, dynamic>) {
+    return [];
+  }
+
+  // Verificar que el servicio este activo.
+  if (servicio['is_active'] != true) {
     return [];
   }
 
   final duracion = servicio['duration_minutes'];
 
+  // La duracion debe ser multiplo de 30.
   if (duracion is! int || duracion <= 0 || duracion % blockMinutes != 0) {
     return [];
   }
 
   final bloquesNecesarios = duracion ~/ blockMinutes;
 
-  // Obtener los bloques del dia seleccionado.
+  // 4. CONSULTAR BLOQUES OCUPADOS EN FIRESTORE
+
   final resultado =
       await db.collection('slots').where('date_key', isEqualTo: dateKey).get();
 
-  final bloquesLibres = <int>{};
+  final bloquesOcupados = <int>{};
 
   for (final documento in resultado.docs) {
     final slot = documento.data();
+
     final minuto = slot['start_minute'];
 
     if (minuto is! int) {
       continue;
     }
 
-    if (minuto < 0 || minuto >= 1440 || minuto % blockMinutes != 0) {
+    // Comprobar el identificador del documento.
+    final idEsperado = '${dateKey}_$minuto';
+
+    if (documento.id != idEsperado) {
       continue;
     }
 
-    final idEsperado = '${dateKey}_$minuto';
+    // Determinar si el bloque esta ocupado
+    // o deshabilitado por administracion.
+    final habilitado = slot['is_enabled'] == true;
 
-    if (documento.id == idEsperado &&
-        slot['is_enabled'] == true &&
-        slot['appointment_ref'] == null) {
-      bloquesLibres.add(minuto);
+    final reservado = slot['appointment_ref'] != null;
+
+    if (!habilitado || reservado) {
+      bloquesOcupados.add(minuto);
     }
   }
 
+  // 5. GENERAR AUTOMATICAMENTE LOS HORARIOS
+
   final disponibles = <String>[];
-  final inicios = bloquesLibres.toList()..sort();
 
-  // Verificar que existan bloques consecutivos.
-  for (final inicio in inicios) {
-    if (inicio + duracion > 1440) {
-      continue;
-    }
-
+  for (int inicio = horaApertura;
+      inicio + duracion <= horaCierre;
+      inicio += blockMinutes) {
+    // No mostrar horas que ya pasaron.
     if (dateKey == hoy && inicio <= minutoActual) {
       continue;
     }
 
-    bool todosLibres = true;
+    bool horarioLibre = true;
+
+    // 6. VERIFICAR BLOQUES CONSECUTIVOS
 
     for (int i = 0; i < bloquesNecesarios; i++) {
       final minuto = inicio + (i * blockMinutes);
 
-      if (!bloquesLibres.contains(minuto)) {
-        todosLibres = false;
+      if (bloquesOcupados.contains(minuto)) {
+        horarioLibre = false;
         break;
       }
     }
 
-    if (todosLibres) {
+    // 7. AGREGAR HORARIO DISPONIBLE
+
+    if (horarioLibre) {
       final horas = dosDigitos(inicio ~/ 60);
       final minutos = dosDigitos(inicio % 60);
 
       disponibles.add('$horas:$minutos');
     }
   }
+
+  // 8. DEVOLVER LA LISTA DE HORARIOS
 
   return disponibles;
 }

@@ -159,12 +159,13 @@ class _NavBarPageState extends State<NavBarPage> {
   @override
   Widget build(BuildContext context) {
     final tabs = {
-      'AdminDashboard': AdminDashboardWidget(),
+      'Catalogo': CatalogoWidget(),
       'MisCitas': MisCitasWidget(),
-      'gestionCatalogoAdmin': GestionCatalogoAdminWidget(),
       'fidelidad': FidelidadWidget(),
       'Inicio': InicioWidget(),
       'Perfil': PerfilWidget(),
+      'AdminDashboard': AdminDashboardWidget(),
+      'gestionCatalogoAdmin': GestionCatalogoAdminWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
 
@@ -186,14 +187,10 @@ class _NavBarPageState extends State<NavBarPage> {
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(
-              Icons.terminal,
+              Icons.discount_outlined,
               size: 24.0,
             ),
-            activeIcon: Icon(
-              Icons.terminal,
-              size: 24.0,
-            ),
-            label: 'Admin',
+            label: 'Catalogo',
             tooltip: '',
           ),
           BottomNavigationBarItem(
@@ -204,14 +201,6 @@ class _NavBarPageState extends State<NavBarPage> {
               size: 24.0,
             ),
             label: 'Citas',
-            tooltip: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
-              Icons.discount,
-              size: 24.0,
-            ),
-            label: 'Catalogo',
             tooltip: '',
           ),
           BottomNavigationBarItem(
@@ -238,6 +227,26 @@ class _NavBarPageState extends State<NavBarPage> {
               size: 24.0,
             ),
             label: 'Perfil',
+            tooltip: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.terminal,
+              size: 24.0,
+            ),
+            activeIcon: Icon(
+              Icons.terminal,
+              size: 24.0,
+            ),
+            label: 'Admin',
+            tooltip: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.discount,
+              size: 24.0,
+            ),
+            label: 'Catalogo Admin',
             tooltip: '',
           )
         ],

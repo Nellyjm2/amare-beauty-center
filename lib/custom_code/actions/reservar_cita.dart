@@ -12,10 +12,6 @@ import 'package:flutter/material.dart' hide RepeatMode;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-// Set your action name, define your arguments and return parameter,
-// and then add the boilerplate code using the `</>` button on the right!
-// ...
-
 Future<String> reservarCita(
   String dateKey,
   String timeStr,
@@ -24,22 +20,32 @@ Future<String> reservarCita(
   String nombreUsuario,
 ) async {
   final db = FirebaseFirestore.instance;
-  const int blockMinutes = 30;
 
-  // 1. Verificar que el usuario inicio sesion.
+  // CONFIGURACION DEL SALON
+  const int blockMinutes = 30;
+  const int horaApertura = 9 * 60;
+  const int horaCierre = 17 * 60;
+
+  String dosDigitos(int numero) {
+    return numero.toString().padLeft(2, '0');
+  }
+
+  // 1. VERIFICAR USUARIO AUTENTICADO
+
   final usuario = FirebaseAuth.instance.currentUser;
 
   if (usuario == null) {
     return 'ERROR_USUARIO';
   }
 
-  // En este proyecto se asume que el documento
-  // users tiene como ID el UID de Firebase Auth.
+  // Se asume que el ID del documento users
+  // coincide con el UID de Firebase Auth.
   if (usuarioRef.id != usuario.uid) {
     return 'ERROR_USUARIO';
   }
 
-  // 2. Validar la fecha seleccionada.
+  // 2. VALIDAR FECHA
+
   final formatoFecha = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
   if (!formatoFecha.hasMatch(dateKey)) {
@@ -54,10 +60,6 @@ Future<String> reservarCita(
     return 'FECHA_INVALIDA';
   }
 
-  String dosDigitos(int numero) {
-    return numero.toString().padLeft(2, '0');
-  }
-
   final fechaValidada = '${fecha.year}-'
       '${dosDigitos(fecha.month)}-'
       '${dosDigitos(fecha.day)}';
@@ -66,7 +68,8 @@ Future<String> reservarCita(
     return 'FECHA_INVALIDA';
   }
 
-  // 3. Validar formato de la hora HH:mm.
+  // 3. VALIDAR HORA
+
   final formatoHora = RegExp(
     r'^([01]\d|2[0-3]):(00|30)$',
   );
@@ -79,7 +82,8 @@ Future<String> reservarCita(
 
   final startMinute = int.parse(partesHora[0]) * 60 + int.parse(partesHora[1]);
 
-  // 4. Obtener la fecha y hora de Costa Rica.
+  // 4. OBTENER FECHA Y HORA DE COSTA RICA
+
   final ahoraCR = DateTime.now().toUtc().subtract(const Duration(hours: 6));
 
   final hoy = '${ahoraCR.year}-'
@@ -88,20 +92,23 @@ Future<String> reservarCita(
 
   final minutoActual = ahoraCR.hour * 60 + ahoraCR.minute;
 
-  // No permitir horarios pasados.
+  // Impedir reservaciones en el pasado.
   if (dateKey.compareTo(hoy) < 0 ||
       (dateKey == hoy && startMinute <= minutoActual)) {
     return 'HORARIO_PASADO';
   }
 
-  // 5. Crear una referencia para la nueva cita.
+  // 5. CREAR REFERENCIA DE LA CITA
+
   final citaRef = db.collection('appointments').doc();
 
   try {
-    // 6. Iniciar transaccion de Firestore.
+    // 6. INICIAR TRANSACCION DE FIRESTORE
+
     return await db.runTransaction<String>(
       (transaction) async {
-        // Consultar el servicio seleccionado.
+        // CONSULTAR SERVICIO
+
         final servicioDoc = await transaction.get(servicioRef);
 
         if (!servicioDoc.exists) {
@@ -118,25 +125,30 @@ Future<String> reservarCita(
           throw StateError('SERVICIO_INVALIDO');
         }
 
-        // Obtener duracion del servicio.
+        // OBTENER DURACION
+
         final duracion = servicio['duration_minutes'];
 
         if (duracion is! int || duracion <= 0 || duracion % blockMinutes != 0) {
           throw StateError('DURACION_INVALIDA');
         }
 
-        if (startMinute + duracion > 1440) {
+        // 7. VALIDAR HORARIO DE ATENCION
+
+        if (startMinute < horaApertura || startMinute + duracion > horaCierre) {
           throw StateError('HORARIO_INVALIDO');
         }
 
-        // Calcular bloques necesarios.
+        // 8. CALCULAR BLOQUES NECESARIOS
+
         final cantidadBloques = duracion ~/ blockMinutes;
 
         final referencias = <DocumentReference>[];
         final documentos = <DocumentSnapshot>[];
         final slotIds = <String>[];
 
-        // 7. Leer todos los bloques necesarios.
+        // 9. LEER TODOS LOS BLOQUES
+
         for (int i = 0; i < cantidadBloques; i++) {
           final minuto = startMinute + (i * blockMinutes);
 
@@ -151,12 +163,14 @@ Future<String> reservarCita(
           slotIds.add(slotId);
         }
 
-        // 8. Comprobar que TODOS esten libres.
+        // 10. COMPROBAR DISPONIBILIDAD
+
         for (int i = 0; i < documentos.length; i++) {
           final documento = documentos[i];
 
+          // Si no existe, el bloque esta libre.
           if (!documento.exists) {
-            throw StateError('OCUPADO');
+            continue;
           }
 
           final slot = documento.data();
@@ -167,6 +181,8 @@ Future<String> reservarCita(
 
           final minutoEsperado = startMinute + (i * blockMinutes);
 
+          // Si esta deshabilitado u ocupado,
+          // rechazar la reservacion.
           if (slot['is_enabled'] != true ||
               slot['appointment_ref'] != null ||
               slot['date_key'] != dateKey ||
@@ -175,8 +191,10 @@ Future<String> reservarCita(
           }
         }
 
-        // 9. Preparar la fecha de la cita.
-        // 06:00 UTC = 00:00 en Costa Rica.
+        // 11. PREPARAR DATOS DE LA CITA
+
+        // Medianoche en Costa Rica equivale
+        // a las 06:00 UTC.
         final fechaCita = DateTime.utc(
           fecha.year,
           fecha.month,
@@ -184,17 +202,8 @@ Future<String> reservarCita(
           6,
         );
 
-        // Inicio real: medianoche de Costa Rica + minutos seleccionados.
-        final inicioCita = fechaCita.add(
-          Duration(minutes: startMinute),
-        );
+        // 12. CREAR DOCUMENTO DE LA CITA
 
-        // Momento del recordatorio: 24 horas antes.
-        final fechaRecordatorio = inicioCita.subtract(
-          const Duration(hours: 24),
-        );
-
-        // 10. Registrar la cita.
         transaction.set(citaRef, {
           'user_ref': usuarioRef,
           'service_ref': servicioRef,
@@ -202,32 +211,47 @@ Future<String> reservarCita(
           'service_name': servicio['name'] ?? '',
           'price_snapshot': servicio['price'] ?? 0,
           'date': Timestamp.fromDate(fechaCita),
-          'starts_at': Timestamp.fromDate(inicioCita),
-          'reminder_at': Timestamp.fromDate(fechaRecordatorio),
           'time_slot': timeStr,
           'status': 'pendiente',
           'created_at': FieldValue.serverTimestamp(),
 
-          // Campos adicionales para controlar horarios.
+          // Datos para controlar la agenda.
           'date_key': dateKey,
           'start_minute': startMinute,
           'duration_minutes_snapshot': duracion,
           'slot_ids': slotIds,
         });
 
-        // 11. Bloquear todos los horarios usados.
-        for (final referencia in referencias) {
-          transaction.update(referencia, {
-            'appointment_ref': citaRef,
-          });
+        // 13. BLOQUEAR LOS HORARIOS RESERVADOS
+
+        for (int i = 0; i < referencias.length; i++) {
+          final referencia = referencias[i];
+          final documento = documentos[i];
+
+          final minuto = startMinute + (i * blockMinutes);
+
+          if (documento.exists) {
+            // Si el bloque existe, actualizarlo.
+            transaction.update(referencia, {
+              'appointment_ref': citaRef,
+            });
+          } else {
+            // Si no existe, crearlo ocupado.
+            transaction.set(referencia, {
+              'date_key': dateKey,
+              'start_minute': minuto,
+              'is_enabled': true,
+              'appointment_ref': citaRef,
+            });
+          }
         }
 
-        // 12. Devolver el identificador de la cita.
+        // 14. CONFIRMAR RESULTADO
+
         return 'OK:${citaRef.id}';
       },
     );
   } on FirebaseException catch (error) {
-    // Manejar errores de Firebase.
     if (error.code == 'permission-denied') {
       return 'SIN_PERMISOS';
     }

@@ -98,7 +98,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: CatalogoWidget.routeName,
           path: CatalogoWidget.routePath,
-          builder: (context, params) => CatalogoWidget(),
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'Catalogo')
+              : CatalogoWidget(),
         ),
         FFRoute(
           name: RegistroWidget.routeName,
