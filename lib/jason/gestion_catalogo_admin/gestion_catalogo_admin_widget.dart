@@ -39,21 +39,10 @@ class _GestionCatalogoAdminWidgetState
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (!functions.esAdmin(valueOrDefault(currentUserDocument?.rol, ''))) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Acceso denegado: esta sección es solo para administradores',
-              style: TextStyle(
-                color: FlutterFlowTheme.of(context).primaryText,
-              ),
-            ),
-            duration: Duration(milliseconds: 4000),
-            backgroundColor: FlutterFlowTheme.of(context).secondary,
-          ),
-        );
-
-        context.goNamed(InicioWidget.routeName);
+      if (functions.esAdmin(valueOrDefault(currentUserDocument?.rol, ''))) {
+        context.pushNamed(InicioWidget.routeName);
+      } else {
+        context.pushNamed(GestionCatalogoAdminWidget.routeName);
       }
     });
 
@@ -318,7 +307,7 @@ class _GestionCatalogoAdminWidgetState
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(8.0),
                                       child: Image.network(
-                                        'https://picsum.photos/seed/916/600',
+                                        listViewServicesRecord.imageUrl,
                                         width: 80.0,
                                         height:
                                             MediaQuery.sizeOf(context).height *

@@ -12,7 +12,20 @@
           "package_name": "com.mycompany.beautysalonamare"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "217673991832-t857qsjsp4gni1qrifnaa51qgg5e78du.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.beautysalonamare",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "217673991832-2rsm1b5ne95vo1s384fh68ni3p29o785.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA3eHGdHSjeDGkbh3OQpptcoXVn6j5n7yQ"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "217673991832-2rsm1b5ne95vo1s384fh68ni3p29o785.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "217673991832-m157365b917glloi7cejapvkcc8dvrqt.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.beautysalonamare"
+              }
+            }
+          ]
         }
       }
     }

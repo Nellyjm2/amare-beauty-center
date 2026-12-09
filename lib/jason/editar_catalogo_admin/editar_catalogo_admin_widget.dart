@@ -1038,7 +1038,7 @@ class _EditarCatalogoAdminWidgetState extends State<EditarCatalogoAdminWidget> {
                                             ),
                                         elevation: 0.0,
                                         borderSide: BorderSide(
-                                          color: Color(0xFF292929),
+                                          color: Color(0xFFD4AF37),
                                         ),
                                         borderRadius:
                                             BorderRadius.circular(8.0),

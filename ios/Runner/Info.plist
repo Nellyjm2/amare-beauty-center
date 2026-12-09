@@ -30,7 +30,7 @@
             <string>Editor</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <!--FF_REVERSED_CLIENT_ID-->
+                <string>com.googleusercontent.apps.217673991832-m157365b917glloi7cejapvkcc8dvrqt</string>
                 
             </array>
         </dict>
