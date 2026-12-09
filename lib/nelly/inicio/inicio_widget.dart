@@ -62,6 +62,7 @@ class _InicioWidgetState extends State<InicioWidget> {
                   padding:
                       EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
                   child: SingleChildScrollView(
+                    primary: false,
                     child: Column(
                       mainAxisSize: MainAxisSize.max,
                       children: [
@@ -621,15 +622,8 @@ class _InicioWidgetState extends State<InicioWidget> {
                                     hoverColor: Colors.transparent,
                                     highlightColor: Colors.transparent,
                                     onTap: () async {
-                                      context.pushNamed(
-                                        DetalleServicioWidget.routeName,
-                                        queryParameters: {
-                                          'serviceRef': serializeParam(
-                                            listViewServicesRecord.reference,
-                                            ParamType.DocumentReference,
-                                          ),
-                                        }.withoutNulls,
-                                      );
+                                      context
+                                          .pushNamed(CatalogoWidget.routeName);
                                     },
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(20.0),

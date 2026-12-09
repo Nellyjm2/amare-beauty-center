@@ -74,6 +74,7 @@ class _GestionCatalogoAdminWidgetState
                   padding:
                       EdgeInsetsDirectional.fromSTEB(20.0, 16.0, 20.0, 0.0),
                   child: SingleChildScrollView(
+                    primary: false,
                     child: Column(
                       mainAxisSize: MainAxisSize.max,
                       children: [

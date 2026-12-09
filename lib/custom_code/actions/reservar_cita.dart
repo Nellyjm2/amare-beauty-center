@@ -212,7 +212,7 @@ Future<String> reservarCita(
           'price_snapshot': servicio['price'] ?? 0,
           'date': Timestamp.fromDate(fechaCita),
           'time_slot': timeStr,
-          'status': 'pendiente',
+          'status': 'confirmada',
           'created_at': FieldValue.serverTimestamp(),
 
           // Datos para controlar la agenda.

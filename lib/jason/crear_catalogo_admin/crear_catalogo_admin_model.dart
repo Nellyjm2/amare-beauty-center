@@ -8,6 +8,11 @@ class CrearCatalogoAdminModel
     extends FlutterFlowModel<CrearCatalogoAdminWidget> {
   ///  State fields for stateful widgets in this page.
 
+  bool isDataUploading_uploadDataTv0 = false;
+  FFUploadedFile uploadedLocalFile_uploadDataTv0 =
+      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
+  String uploadedFileUrl_uploadDataTv0 = '';
+
   // State field(s) for txtDesc widget.
   FocusNode? txtDescFocusNode;
   TextEditingController? txtDescTextController;

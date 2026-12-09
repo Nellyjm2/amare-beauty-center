@@ -179,47 +179,79 @@ class _PerfilWidgetState extends State<PerfilWidget> {
                                 Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       6.0, 0.0, 0.0, 0.0),
-                                  child: Text(
-                                    'Cliente Amare',
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
+                                  child: AuthUserStreamWidget(
+                                    builder: (context) => Text(
+                                      (String? rol) {
+                                        return (rol == 'Admin' ||
+                                                rol == 'admin')
+                                            ? 'Administrador'
+                                            : 'Cliente Amare';
+                                      }(valueOrDefault(
+                                          currentUserDocument?.rol, '')),
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.inter(
+                                              fontWeight: FontWeight.w600,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                            color: Color(0xFFD4AF37),
+                                            fontSize: 12.0,
+                                            letterSpacing: 1.0,
                                             fontWeight: FontWeight.w600,
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
                                                     .fontStyle,
                                           ),
-                                          color: Color(0xFFD4AF37),
-                                          fontSize: 12.0,
-                                          letterSpacing: 1.0,
-                                          fontWeight: FontWeight.w600,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontStyle,
-                                        ),
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
                         ),
-                        AuthUserStreamWidget(
-                          builder: (context) => Container(
-                            width: double.infinity,
-                            height: 230.0,
-                            child: custom_widgets.IndicadorPuntos(
+                        if ((String? rol) {
+                          return !(rol == 'Admin' || rol == 'admin');
+                        }(valueOrDefault(currentUserDocument?.rol, '')))
+                          AuthUserStreamWidget(
+                            builder: (context) => Container(
                               width: double.infinity,
                               height: 230.0,
-                              puntos: valueOrDefault(
-                                  currentUserDocument?.puntos, 0),
-                              compacto: false,
-                              onTap: () async {},
+                              child: custom_widgets.IndicadorPuntos(
+                                width: double.infinity,
+                                height: 230.0,
+                                puntos: valueOrDefault(
+                                    currentUserDocument?.puntos, 0),
+                                compacto: false,
+                                onTap: () async {},
+                              ),
                             ),
                           ),
-                        ),
+                        if ((String? rol) {
+                          return !(rol == 'Admin' || rol == 'admin');
+                        }(valueOrDefault(currentUserDocument?.rol, '')))
+                          Padding(
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 10.0, 0.0, 0.0),
+                            child: AuthUserStreamWidget(
+                              builder: (context) => Container(
+                                width: double.infinity,
+                                height: 100.0,
+                                child: custom_widgets.NivelFidelidad(
+                                  width: double.infinity,
+                                  height: 100.0,
+                                  puntos: valueOrDefault(
+                                      currentUserDocument?.puntos, 0),
+                                  compacto: false,
+                                  onTap: () async {},
+                                ),
+                              ),
+                            ),
+                          ),
                         Align(
                           alignment: AlignmentDirectional(-1.0, 0.0),
                           child: Padding(

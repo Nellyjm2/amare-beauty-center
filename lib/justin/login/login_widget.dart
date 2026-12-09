@@ -1,4 +1,5 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -552,9 +553,25 @@ class _LoginWidgetState extends State<LoginWidget> {
                                   if (user == null) {
                                     return;
                                   }
+                                  await Future.delayed(
+                                    Duration(
+                                      milliseconds: 800,
+                                    ),
+                                  );
+                                  if (functions.esAdmin(valueOrDefault(
+                                      currentUserDocument?.rol, ''))) {
+                                    context.goNamedAuth(
+                                        AdminDashboardWidget.routeName,
+                                        context.mounted);
+                                  } else {
+                                    await currentUserReference!
+                                        .update(createUsersRecordData(
+                                      rol: 'Cliente',
+                                    ));
 
-                                  context.goNamedAuth(
-                                      InicioWidget.routeName, context.mounted);
+                                    context.goNamedAuth(InicioWidget.routeName,
+                                        context.mounted);
+                                  }
                                 },
                                 text: 'Continua con Google',
                                 options: FFButtonOptions(

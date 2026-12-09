@@ -856,6 +856,23 @@ class _AdminDashboardWidgetState extends State<AdminDashboardWidget> {
                                                         fecha:
                                                             getCurrentTimestamp,
                                                       ));
+
+                                                  await NotificacionesRecord
+                                                      .collection
+                                                      .doc()
+                                                      .set(
+                                                          createNotificacionesRecordData(
+                                                        userRef:
+                                                            listViewAppointmentsRecord
+                                                                .userRef,
+                                                        titulo:
+                                                            'Cita completada',
+                                                        mensaje:
+                                                            'Gracias por visitarnos. Ya sumamos tus puntos de fidelidad.',
+                                                        leida: false,
+                                                        fecha:
+                                                            getCurrentTimestamp,
+                                                      ));
                                                   ScaffoldMessenger.of(context)
                                                       .showSnackBar(
                                                     SnackBar(
