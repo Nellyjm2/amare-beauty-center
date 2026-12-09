@@ -8,7 +8,6 @@ import '/auth/base_auth_user_provider.dart';
 
 import '/backend/push_notifications/push_notifications_handler.dart'
     show PushNotificationsHandler;
-import '/main.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
@@ -80,27 +79,23 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
       errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? NavBarPage() : LoginWidget(),
+          appStateNotifier.loggedIn ? InicioWidget() : LoginWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) =>
-              appStateNotifier.loggedIn ? NavBarPage() : LoginWidget(),
+              appStateNotifier.loggedIn ? InicioWidget() : LoginWidget(),
         ),
         FFRoute(
           name: AdminDashboardWidget.routeName,
           path: AdminDashboardWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'AdminDashboard')
-              : AdminDashboardWidget(),
+          builder: (context, params) => AdminDashboardWidget(),
         ),
         FFRoute(
           name: CatalogoWidget.routeName,
           path: CatalogoWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Catalogo')
-              : CatalogoWidget(),
+          builder: (context, params) => CatalogoWidget(),
         ),
         FFRoute(
           name: RegistroWidget.routeName,
@@ -139,16 +134,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: MisCitasWidget.routeName,
           path: MisCitasWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'MisCitas')
-              : MisCitasWidget(),
+          builder: (context, params) => MisCitasWidget(),
         ),
         FFRoute(
           name: GestionCatalogoAdminWidget.routeName,
           path: GestionCatalogoAdminWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'gestionCatalogoAdmin')
-              : GestionCatalogoAdminWidget(),
+          builder: (context, params) => GestionCatalogoAdminWidget(),
         ),
         FFRoute(
           name: DetalleServicioWidget.routeName,
@@ -165,9 +156,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: FidelidadWidget.routeName,
           path: FidelidadWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'fidelidad')
-              : FidelidadWidget(),
+          builder: (context, params) => FidelidadWidget(),
         ),
         FFRoute(
           name: AgendarCitaWidget.routeName,
@@ -184,16 +173,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: InicioWidget.routeName,
           path: InicioWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Inicio')
-              : InicioWidget(),
+          builder: (context, params) => InicioWidget(),
         ),
         FFRoute(
           name: PerfilWidget.routeName,
           path: PerfilWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Perfil')
-              : PerfilWidget(),
+          builder: (context, params) => PerfilWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

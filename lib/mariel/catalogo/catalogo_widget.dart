@@ -1,7 +1,9 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -311,6 +313,18 @@ class _CatalogoWidgetState extends State<CatalogoWidget> {
                         },
                       );
                     },
+                  ),
+                ),
+              ),
+              AuthUserStreamWidget(
+                builder: (context) => Container(
+                  width: double.infinity,
+                  height: 56.0,
+                  child: custom_widgets.NavBarRol(
+                    width: double.infinity,
+                    height: 56.0,
+                    rol: valueOrDefault(currentUserDocument?.rol, ''),
+                    paginaActual: 'Catalogo',
                   ),
                 ),
               ),
