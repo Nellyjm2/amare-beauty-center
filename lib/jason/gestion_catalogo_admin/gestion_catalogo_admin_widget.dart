@@ -40,9 +40,9 @@ class _GestionCatalogoAdminWidgetState
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (functions.esAdmin(valueOrDefault(currentUserDocument?.rol, ''))) {
-        context.pushNamed(InicioWidget.routeName);
-      } else {
         context.pushNamed(GestionCatalogoAdminWidget.routeName);
+      } else {
+        context.pushNamed(CatalogoWidget.routeName);
       }
     });
 
